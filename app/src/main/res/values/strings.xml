@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">极简模拟定位</string>
+    <string name="subtitle">无需 Root · 前台常驻服务 · 切出后持续生效</string>
+
+    <string name="status_idle">未运行（当前使用真实定位）</string>
+    <string name="status_running">模拟定位运行中（前台常驻）</string>
+
+    <string name="label_latitude">纬度 (Latitude)</string>
+    <string name="label_longitude">经度 (Longitude)</string>
+    <string name="switch_gcj02">输入的是火星坐标 GCJ-02（高德/腾讯/微信）</string>
+    <string name="hint_gcj02">开启后会自动转换为底层 WGS-84 坐标，避免在微信中偏移 300~500 米</string>
+
+    <string name="action_start_mock">开始模拟定位</string>
+    <string name="action_stop_mock">停止模拟定位</string>
+    <string name="action_open_dev_settings">前往开发者选项</string>
+
+    <string name="footer_tip">首次使用请在系统「开发者选项 → 选择模拟位置信息应用」中选中本应用；启动后切到微信即可保持虚拟坐标不被覆盖。</string>
+
+    <string name="notification_channel_name">模拟定位前台服务</string>
+    <string name="notification_channel_desc">保持模拟定位在切换应用期间持续运行，不被系统后台挂起</string>
+    <string name="notification_title">模拟定位正在运行</string>
+    <string name="notification_subtext">前台保活中</string>
+</resources>
