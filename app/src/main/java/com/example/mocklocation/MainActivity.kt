@@ -113,7 +113,7 @@ class MainActivity : AppCompatActivity() {
             binding.tvDetail.visibility = View.VISIBLE
             binding.tvDetail.text = String.format(
                 Locale.US,
-                "底层注入坐标 (WGS-84)：%.6f, %.6f\n生效通道：%s\n持续推送次数：%d 次（每秒刷新）",
+                "底层注入坐标 (WGS-84)：%.6f, %.6f\n生效通道：%s\n持续推送次数：%d 次（每 200ms 高频刷新）",
                 snapshot.latitude,
                 snapshot.longitude,
                 providersText.ifEmpty { "gps" },

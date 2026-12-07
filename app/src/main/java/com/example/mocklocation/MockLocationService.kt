@@ -207,9 +207,9 @@ class MockLocationService : Service() {
     }
 
     private fun pushMockLocationOnce(): Boolean {
-        // 增加极微小的自然抖动（约 ±0.2 米），防止部分应用过滤完全静止的重复坐标
-        val jitterLat = (Random.nextDouble() - 0.5) * 0.000004
-        val jitterLng = (Random.nextDouble() - 0.5) * 0.000004
+        // 增加极微小的自然抖动（约 ±1 米），防止部分应用过滤完全静止的重复坐标
+        val jitterLat = (Random.nextDouble() - 0.5) * 0.00002
+        val jitterLng = (Random.nextDouble() - 0.5) * 0.00002
         val nowMillis = System.currentTimeMillis()
         val elapsedNanos = SystemClock.elapsedRealtimeNanos()
 
@@ -374,8 +374,8 @@ class MockLocationService : Service() {
 
         private const val CHANNEL_ID = "mock_location_foreground_channel"
         private const val NOTIFICATION_ID = 1001
-        private const val DEFAULT_INTERVAL_MS = 1000L
-        private const val MIN_INTERVAL_MS = 500L
+        private const val DEFAULT_INTERVAL_MS = 200L
+        private const val MIN_INTERVAL_MS = 100L
         private const val MAX_INTERVAL_MS = 5000L
 
         fun buildStartIntent(

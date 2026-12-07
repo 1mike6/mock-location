@@ -5,7 +5,7 @@
 ## 核心原理
 
 - **前台常驻保活（ForegroundService）**：启动时挂起 `foregroundServiceType="location"` 的常驻通知栏服务，切出本应用打开微信等软件时，系统不会挂起后台定位线程。
-- **多通道持续注入（LocationManager）**：通过独立 `HandlerThread` 每秒向 `gps`、`network`（以及 Android 12+ 的 `fused`）测试定位提供器写入带有最新 `time` 与 `elapsedRealtimeNanos` 时间戳的高精度虚拟坐标（`accuracy = 3m`），防止真实 GPS 或基站定位覆盖虚拟位置。
+- **多通道高频注入（LocationManager）**：通过独立 `HandlerThread` 每 200ms（每秒 5 次）向 `gps`、`network`（以及 Android 12+ 的 `fused`）测试定位提供器写入带有最新 `time` 与 `elapsedRealtimeNanos` 时间戳的高精度虚拟坐标（`accuracy = 3m`），强力压制真实 GPS、Wi-Fi 与 5G 基站定位回拉。
 - **GCJ-02 → WGS-84 纠偏**：国内地图（高德/腾讯/微信）拾取的坐标为火星坐标系（GCJ-02），而 Android 底层 GPS 使用 WGS-84。默认开启自动反算，避免在微信中产生 300~500 米偏移。
 - **安全回收**：点击“停止模拟定位”（或在通知栏点“停止模拟定位”）后，立即卸载测试提供器，真实 GPS 立刻恢复正常。
 
